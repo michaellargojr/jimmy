@@ -1,6 +1,7 @@
 import Foundation
 
-// The exercise encyclopedia: 60 bases, from the list Michael approved on Oct 24, 2026.
+// The exercise encyclopedia: 61 bases, from the list Michael approved on Oct 24, 2026, plus Landmine Press
+// (Nov 28, 2026, with the landmine family on Row, Squat, Split Squat, Lunge, Romanian Deadlift and Woodchop).
 // Columns: Name | Group | Also under | Primary regions | Secondary regions | Variations to offer | Aliases
 // Variation grammar: "<family> [one|two] [position] [tag words] [(nick)]" (see VariationSpec).
 
@@ -29,7 +30,7 @@ Pullover|Chest|Back|middle and lower chest, lats|triceps|dumbbell lying;machine;
 Pulldown|Back||lats|biceps, upper back, rear delt|cable two;cable one;machine;machine high row|Lat Pulldown, High-to-Low Pulldown
 Pull-Up|Back||lats|biceps, upper back|body;machine assisted|Chin-Up, Pullup
 Straight-Arm Pulldown|Back||lats|triceps, rear delt|cable two;cable one|
-Row|Back||lats, upper back|biceps, rear delt, lower back|cable seated;cable standing;cable one;machine chest-supported;machine T-bar;bar bent-over;dumbbell one;body inverted|Seated Cable Row, Chest-Supported Row, T-Bar Row, Bent-Over Row, Dumbbell Row, Inverted Row, Machine Row
+Row|Back||lats, upper back|biceps, rear delt, lower back|cable seated;cable standing;cable one;machine chest-supported;machine T-bar;bar bent-over;dumbbell one;landmine bent-over;landmine one bent-over (Meadows);body inverted|Seated Cable Row, Chest-Supported Row, T-Bar Row, Bent-Over Row, Dumbbell Row, Inverted Row, Machine Row, Landmine Row, Meadows Row
 Rear Delt Row|Back|Shoulders|rear delt, upper back|lats|cable;dumbbell chest-supported;machine|High Row
 Face Pull|Shoulders|Back|rear delt|upper back|cable|
 Shrug|Back||upper traps|forearms|dumbbell;cable;bar;machine|Cable Shrug, Barbell Shrug
@@ -37,6 +38,7 @@ Deadlift|Back|Legs|glutes, hamstrings, lower back|lats, upper traps, quads, fore
 Good Morning|Back||hamstrings, lower back|glutes|bar|
 Back Extension|Back|Abs|lower back, glutes|hamstrings|body 45 degree;body horizontal;machine|Hyperextension
 Shoulder Press|Shoulders||front delt|side delt, triceps, upper chest|dumbbell seated;dumbbell standing;bar seated;bar standing;machine|Overhead Press, Military Press, Arnold Press
+Landmine Press|Shoulders||front delt|upper chest, triceps|landmine one standing;landmine one half-kneeling;landmine two standing|Landmine Shoulder Press, Single-Arm Landmine Press, Half-Kneeling Landmine Press
 Front Raise|Shoulders||front delt|upper chest|dumbbell two;dumbbell one;cable|
 Lateral Raise|Shoulders||side delt|upper traps|dumbbell standing;dumbbell seated;cable one;machine|Side Raise
 Upright Row|Shoulders||side delt, upper traps|front delt, biceps|bar;cable;dumbbell|
@@ -56,14 +58,14 @@ Farmer Carry|Forearms||forearms|upper traps, abs|dumbbell;bar trap bar|Farmer Wa
 Dead Hang|Forearms||forearms|lats|body|
 Plate Pinch|Forearms||forearms||body|
 Wrist Roller|Forearms||forearms||machine|
-Squat|Legs||quads, glutes|adductors, lower back, hamstrings|bar back;bar front;dumbbell goblet;machine hack;machine pendulum;body;body sissy|Back Squat, Front Squat, Goblet Squat, Hack Squat, Sissy Squat
+Squat|Legs||quads, glutes|adductors, lower back, hamstrings|bar back;bar front;dumbbell goblet;machine hack;machine pendulum;landmine;body;body sissy|Back Squat, Front Squat, Goblet Squat, Hack Squat, Sissy Squat, Landmine Squat
 Leg Press|Legs||quads, glutes|adductors|machine|
-Split Squat|Legs||quads, glutes|adductors|dumbbell;bar;body|Bulgarian Split Squat
-Lunge|Legs||quads, glutes|hamstrings|dumbbell walking;dumbbell static;bar;body|Walking Lunge
+Split Squat|Legs||quads, glutes|adductors|dumbbell;bar;landmine;body|Bulgarian Split Squat
+Lunge|Legs||quads, glutes|hamstrings|dumbbell walking;dumbbell static;bar;landmine;body|Walking Lunge, Landmine Lunge
 Step-Up|Glutes|Legs|glutes, quads|hamstrings|dumbbell;body|
 Leg Extension|Legs||quads||machine|
 Leg Curl|Legs||hamstrings|calves|machine seated;machine lying;machine one standing;body Nordic|Hamstring Curl, Nordic Curl
-Romanian Deadlift|Legs||hamstrings, glutes|lower back, forearms|bar;dumbbell;dumbbell one|RDL, Stiff-Leg Deadlift
+Romanian Deadlift|Legs||hamstrings, glutes|lower back, forearms|bar;dumbbell;dumbbell one;landmine;landmine one|RDL, Stiff-Leg Deadlift, Landmine RDL
 Hip Thrust|Glutes||glutes|hamstrings|bar;machine;body;body one|Glute Bridge
 Glute Kickback|Glutes||glutes|hamstrings|cable;machine|Cable Kickback
 Hip Abduction|Glutes||side glute||machine;cable|Abductor
@@ -77,7 +79,7 @@ Reverse Crunch|Abs||abs||body|
 Ab Wheel Rollout|Abs||abs|lats, front delt|body|Ab Rollout
 Plank|Abs||abs|front delt, glutes|body|
 Side Plank|Abs||obliques|side glute|body|
-Woodchop|Abs||obliques|front delt|cable|Cable Woodchop
+Woodchop|Abs||obliques|front delt|cable;landmine (rotation)|Cable Woodchop, Landmine Rotation
 Side Bend|Abs||obliques||dumbbell;cable|
 """
 
