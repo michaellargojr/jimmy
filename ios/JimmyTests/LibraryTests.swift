@@ -36,8 +36,8 @@ import Testing
         #expect(Style(versionId: "v", benchAngle: 0).label == "Flat")
     }
 
-    @Test func libraryHasSixtyBases() {
-        #expect(LIBRARY.count == 60)
+    @Test func libraryHasSixtyOneBases() {
+        #expect(LIBRARY.count == 61)
         let curl = libraryBase(named: "Curl")
         #expect(curl?.variations.count == 12)
         #expect(curl?.primary == ["biceps"])
@@ -50,7 +50,7 @@ import Testing
 @Suite struct SeedTests {
     @Test func seedMapsLoggedExercisesOntoBases() {
         let s = buildSeed()
-        #expect(s.exercises.count == 60)                       // every logged exercise lands on a library base
+        #expect(s.exercises.count == 61)                       // every logged exercise lands on a library base
         #expect(s.exercises.allSatisfy { $0.custom != true })
         let byId = Dictionary(uniqueKeysWithValues: s.exercises.map { ($0.id, $0) })
         let pulldown = s.exercises.first { $0.name == "Pulldown" }!
@@ -132,7 +132,7 @@ import Testing
         #expect(upright.family == .bar)
         let ez = try #require(store.style(store.routines[0].items[1].styleId))
         #expect(ez.barType == .ez)
-        #expect(store.exercises.count == 60)                                // old flat library replaced
+        #expect(store.exercises.count == 61)                                // old flat library replaced
         #expect(store.base(named: "Cable Hammer Curl") == nil)
     }
 }

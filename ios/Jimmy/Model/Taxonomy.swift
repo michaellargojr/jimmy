@@ -55,6 +55,7 @@ struct VariationSpec: Hashable {
         case "cable": family = .cable
         case "machine": family = .machine
         case "bar", "barbell": family = .bar
+        case "landmine": family = .landmine
         case "body", "bodyweight": family = .body
         default: return nil
         }

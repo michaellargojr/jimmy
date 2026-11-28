@@ -79,6 +79,8 @@ final class AppStore {
         case .dumbbell: words.append("Dumbbell")
         default: words.append(v.family.label)
         }
+        // A base that already names its equipment reads once: "Landmine Press", not "Landmine Landmine Press".
+        if let first = words.first, baseName(v).lowercased().hasPrefix(first.lowercased() + " ") { words.removeFirst() }
         let tag = v.tag?.trimmingCharacters(in: .whitespaces) ?? ""
         let namedMachine = v.family == .machine && tag.first?.isUppercase == true
         if !tag.isEmpty && !namedMachine { words.append(tag.split(separator: " ").map { capitalized(String($0)) }.joined(separator: " ")) }
@@ -198,6 +200,7 @@ final class AppStore {
             if s.version < 2 { migrateToLibraryV2(); markDirty() }
             if fillMachineLoading() { markDirty() }
             if moveGripStyles() { markDirty() }
+            if fillLibrary() { markDirty() }
             if !settings.nicknamesFilled { fillNicknames(); markDirty() }
         } catch {
             print("Jimmy: couldn't read \(fileURL.lastPathComponent): \(error)")
@@ -281,6 +284,7 @@ final class AppStore {
         if s.version < 2 { migrateToLibraryV2() }
         fillMachineLoading()
         moveGripStyles()
+        fillLibrary()
         // An export from before nicknames gets the suggestions; a newer one keeps what you cleared.
         if s.settings?.nicknamesFilled != true { fillNicknames() }
         markDirty()
@@ -465,6 +469,26 @@ final class AppStore {
         let n = name.trimmingCharacters(in: .whitespaces)
         return exercises.first { $0.name.caseInsensitiveCompare(n) == .orderedSame }
             ?? exercises.first { $0.aliases.contains { $0.caseInsensitiveCompare(n) == .orderedSame } }
+    }
+
+    /// Bases added to the library after your data was made (Landmine Press, Nov 2026) join it when
+    /// the app opens, and library bases pick up aliases added since. Nothing is removed or renamed,
+    /// and a library base can't be deleted, so this never brings back something you took out.
+    @discardableResult
+    func fillLibrary() -> Bool {
+        var changed = false
+        for lib in LIBRARY where base(named: lib.name) == nil {
+            exercises.append(lib.exercise)
+            changed = true
+        }
+        for i in exercises.indices {
+            guard let lib = libraryBase(named: exercises[i].name) else { continue }
+            for a in lib.aliases where !exercises[i].aliases.contains(where: { $0.caseInsensitiveCompare(a) == .orderedSame }) {
+                exercises[i].aliases.append(a)
+                changed = true
+            }
+        }
+        return changed
     }
 
     /// A base that is not in the library.

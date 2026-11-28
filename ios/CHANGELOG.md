@@ -7,6 +7,13 @@ The note under each heading (build, PRs, install details) is ours and is never p
 How versions and builds move, and who writes the next entry: ios/README.md.
 -->
 
+## 2.5 - Nov 28, 2026
+
+<!-- Build 5. Landmine family and the Landmine Press base (Model/Models.swift, Seed/Library.swift, AppStore.fillLibrary adds new library bases to existing data on launch). PRs #35 to #51 went onto the phone between Nov 3 and Nov 12 still labelled 2.4 build 4, without entries of their own. -->
+
+- Landmine is a new kind of equipment, beside Dumbbells, Cable, Machine, Bar and Body, with its own weights and history.
+- New exercise: Landmine Press, under Shoulders. Landmine is also offered for rows (including the Meadows row), squats, split squats, lunges, Romanian deadlifts and rotations.
+
 ## 2.4 - Nov 2, 2026
 
 <!-- Build 4. PRs #30, #32, #33 and #34 (#31 is README only). First install since 2.2, so 2.3's lines reach the phone with this build too. -->

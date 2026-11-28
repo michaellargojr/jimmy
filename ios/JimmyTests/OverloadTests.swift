@@ -67,7 +67,7 @@ private func W(_ reps: Int?, _ weight: Double = 30, _ kind: SetKind = .working, 
         #expect(s.routines.count == 4)
         #expect(s.workouts.count == 10)
         #expect(s.splits.first?.routineIds.count == 4)
-        #expect(s.exercises.count == 60)  // the encyclopedia bases
+        #expect(s.exercises.count == 61)  // the encyclopedia bases
     }
     @Test func snapshotRoundTrips() throws {
         let store = AppStore(fileURL: FileManager.default.temporaryDirectory.appendingPathComponent("jimmy-test-\(uid()).json"))

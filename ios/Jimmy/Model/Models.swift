@@ -4,7 +4,7 @@ import Foundation
 // identical so a web export imports into the native app unchanged.
 
 enum Equipment: String, Codable, CaseIterable, Hashable {
-    case cable, machine, dumbbell, barbell, ezbar, smith, bodyweight
+    case cable, machine, dumbbell, barbell, ezbar, smith, bodyweight, landmine
     var label: String { self == .ezbar ? "EZ bar" : rawValue }
 }
 enum Arms: String, Codable, CaseIterable, Hashable {
@@ -20,16 +20,18 @@ enum Arms: String, Codable, CaseIterable, Hashable {
     }
 }
 
-/// The five equipment families a variation is grouped by. Barbell, EZ bar and Smith are
-/// one family; which bar is a style.
+/// The six equipment families a variation is grouped by. Barbell, EZ bar and Smith are
+/// one family; which bar is a style. A landmine (one end of a bar in a pivot on the floor) is its
+/// own family, not a bar style: the lever needs other weights than a free bar (Michael, Nov 2026).
 enum EquipmentFamily: String, Codable, CaseIterable, Hashable {
-    case dumbbell, cable, machine, bar, body
+    case dumbbell, cable, machine, bar, landmine, body
     var label: String {
         switch self {
         case .dumbbell: return "Dumbbells"
         case .cable: return "Cable"
         case .machine: return "Machine"
         case .bar: return "Bar"
+        case .landmine: return "Landmine"
         case .body: return "Body"
         }
     }
@@ -40,6 +42,7 @@ enum EquipmentFamily: String, Codable, CaseIterable, Hashable {
         case .cable: return .cable
         case .machine: return .machine
         case .bar: return .barbell
+        case .landmine: return .landmine
         case .body: return .bodyweight
         }
     }
@@ -53,6 +56,7 @@ extension Equipment {
         case .machine: return .machine
         case .barbell, .ezbar, .smith: return .bar
         case .bodyweight: return .body
+        case .landmine: return .landmine
         }
     }
 }
